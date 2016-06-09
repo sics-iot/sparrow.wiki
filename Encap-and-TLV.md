@@ -14,4 +14,37 @@ The header format of the Encap protocol is:
      |                         Payload                               |
      +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    
+
+* Version: This is a version field indicating encapsulation format version. All versions where bit
+3 is ’0’ means that the length of the encapsulation header is the same. Current version
+is 1 (0001b).
+
+* Reserved: This must be zeros in transmit and must be ignored when received. A receiver may not
+assume these bits are set to zero.
+
+* Error & Status: The field contain error or status. Currently status can queue control
+message. Error is reported when the encapsulation protocol was not able parse
+correctly. The list below shows the defined errors and status. Note that a request can
+never include error. Error can only be returned as a reply to a request.
+   * 0x00 - No Error
+   * 0x01 - Version Error
+   * 0x02 - Payload Error
+   * 0x03 - Fingerprint length error
+   * 0x04 - Fingerprint not recognised
+
+* Payload Type: This is a description of the encapsulated data format. - Relevant types are:
+   * 0x01 - TLV format
+   * 0x08 - Serial Link Data
+   * 0x09 - Debug Information
+   * 0x0A - Serial data with 32-bit sequence number. The sequence number is located
+directly before payload after encryption sequence number, if present.
+
+* Finger Print Mode: ...
+* Init Vector Mode: ...
+* Finger Print: ...
+
+* Payload
+Unencrypted payload must be n * 4 bytes. Encrypted payload must be n * 16 bytes.
+Padding must be made with zeros.
+
 # TLV Format
