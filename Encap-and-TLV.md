@@ -82,3 +82,37 @@ include some more parameters:
 
 Here the element offset is the starting element of the vector and the element
 count is the number of affected elements for this TLV and operation (Read/write).
+
+* Op Code: Determines the type of access, if it is a read or a write for example. The table
+ below shows the most common operations. Bit 0 indicates if it is a request or a response. A ’0’ means request and a ’1’ means response. Bit 7 in the opcode determines if access is a vector access.
+   * 0x00 (0x80) Get request
+   * 0x01 (0x81) Get response
+   * 0x02 (0x82) Set request
+   * 0x03 (0x83) Set response
+   * 0x06 (0x86) Event request
+   * 0x07 (0x87) Event response
+
+* ElementSize: Specifies the size of each element being written to or read from a device.
+The value is expressed in number of 32-bit words as 2**Element Size. For example, if a 32-bit data value is to be read, the element size is be set to 0. If a 256-bit data value is to be read, the element size is be set to 3.
+Note: When implementing a device, all register sizes from 1 to 32 bits must all be represented
+as a 32-bit register. For example, an indication if a link is up or down is a 1-bit register.
+The bit will be located in bit 0 of a 32-bit data word.
+
+* Error: Indicates if the TLV caused an error or not. Errors can occur for different
+reasons.  In case of correct TLV header information but for example unknown variable, a TLV
+error should be generated and parsing SHOULD continue. This can be done for all errors except length errors.
+When an error occurrs, the rest of the TLV MUST be unmodified. Only the error field should be added.
+If an incoming TLV has an error set, the TLV must be discarded.
+
+* Element Offset: Is the address offset expressed in number of element sizes.
+The address offset is used in vector accesses to for example a RAM area like a FLASH. The variable
+number might point to address 0 in the FLASH, but the software wants to read data
+from byte address 0x100. In this case the offset will be set to 0x40 which is the number
+of 32-bit words offset to byte address 0x100.
+Example 2: For an element size of 8 bytes, an offset of 2 points to byte address offset
+16
+
+* Element Count: Is the number of elements handled in the vector access. The number of
+element is always the same in requests and responses no matter in what direction data
+elements are actually present. The data being part of the TLV is depending on the
+OpCode according to list above.
