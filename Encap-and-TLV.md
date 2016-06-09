@@ -1,5 +1,5 @@
 The Sparrow Encap protocol and TLV format are the basis for the application layer protocol used for
-Sparrow devices. The protocol is used to access all the functional objects (called instances) in Sparrow devices (including all Yanzi's IoT devices and the example devices in this repository). Read more about the object model on the ([Sparrow Object Model](sparrow-object-model)) page.
+Sparrow devices. The protocol is used to access all the functional objects (called instances) in Sparrow devices (including all Yanzi's IoT devices and the example devices in this repository). Read more about the object model on the [Sparrow Object Model](sparrow-object-model) page.
 
 # Encapsulation Protocol
 The Encap Protocol is intended to be used over UDP and encapsulates payload with or without encryption state.
