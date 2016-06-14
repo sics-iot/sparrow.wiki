@@ -15,8 +15,9 @@ Other variables are specific for the object they are in - such as these from the
 * LED set (0x102) - set the specific LED to on
 * LED clear (0x103) - set the specific LED to off
 
-The specific variables start at 0x100 while the common are between 0x00 and 0xXX.
-
+The specific variables start at 0x100 while the discovery variables are between 0x00 and 0xC0.
+There are also a set of variables specifically for instance zero - that are used for device management - these
+are the ones between 0xc0 and 0x100.
 
 # Sparrow ID range
 Sparrow make use of EUI-64 ID for all the object types and also image types. This means that
@@ -25,7 +26,7 @@ SICS have a ID range defined ``70-B3-D5-70-5`` and using this EUI-64 can be defi
 
 ``70-B3-D5-70-5X-<24-bit ID>``
 
-Where X is defining the type of the object 
+Where the 24-bit ID is defining the type of the object and the prefix ensures that it is globally unique so that there is no need for having a registry for objects. The whole 64-bit identifier is read out in the discovery to identify which object it is that all the instances implement.
 
 1. Image type - for firmware images to ensure that only correct image types are uploaded to a specific device
 2. Object type - any functional object such as temperature sensor object, lamp object, etc.
