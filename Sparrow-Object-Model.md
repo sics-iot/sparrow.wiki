@@ -19,6 +19,22 @@ The specific variables start at 0x100 while the discovery variables are between 
 There are also a set of variables specifically for instance zero - that are used for device management - these
 are the ones between 0xc0 and 0x100.
 
+# Sparrow Devices and Discovery
+A Sparrow IoT device have at least one instance - the instance zero. Using the Sparrow protocol (Encap and TLV) it is possible to discover what type of device it is and which object instance it implements. The Zolertia Re-mote example device have the following instances:
+
+* Instance Zero with product ID: XYZ.
+* Instance 1 with object ID: xxx-yyy (Flash instance) - primary image
+* Instance 2 with object ID: xxx-yyy (Flash instance) - secondary image
+* Instance 3 with object ID: xxx-yyy.
+
+Running the discovery tool on it will show the following output:
+
+     >tlvdiscovery.py
+     >...
+
+
+
+
 # Sparrow ID range
 Sparrow make use of EUI-64 ID for all the object types and also image types. This means that
 anyone that owns a OUI ID range can create their own non-overlapping object IDs.
