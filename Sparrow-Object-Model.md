@@ -29,10 +29,21 @@ A Sparrow IoT device have at least one instance - the instance zero. Using the S
 
 Running the discovery tool on it will show the following output:
 
-     >tlvdiscovery.py
-     >...
+     > ./tlvdiscovery.py fd00::212:4b00:615:9abf
+     HOST:  fd00::212:4b00:615:9abf
+     Product label: Zoul RE-Mote  type: 0090da0301010501  instances: 5
+     Booted at: 2016-06-14 19:57:56 - 4 sec 778 msec
+     Instance 1: type: 0090da0303010010   Primary firmware
+     Instance 2: type: 0090da0303010010   Backup firmware
+     Instance 3: type: 0090da030201001e   LEDs
+	    leds are set to 0x00 (3 user leds)
+     Instance 4: type: 0090da030201001d   Button
+	    button is pressed, has been pressed 0 times
+     Instance 5: type: 0090da0303010023   Network Statistics
+	    Version: 0 	Capabilities: 0x700  ROUTER PUSH
 
-
+This shows the name of the device and its type. The number of instances (5) and
+then all the instances and the object types of them in this device.
 
 
 # Sparrow ID range
