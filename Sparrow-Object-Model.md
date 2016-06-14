@@ -3,12 +3,19 @@ The object model allow any IoT device describe itself via a set of object instan
 
 Each object consist defines a number of variables. Some are common with all Sparrow objects others are specific for the object type. Some of the common variables are for discovery and are listed below:
 
-* Product/Object Type (0x00) - the object type (64-bit) - for instance zero it is a product type.
+* Product/Object Type (0x00) - the object type (64-bit) - for instance zero it is a product type for other instances it is the object type.
 * Device Id (0x01) - only used in instance zero where it is defining the device ID (128-bit).
 * Object label (0x02) - a string describing the object
 * Number of instances (0x03)- only valid for instance zero - number of object instances in this IoT device 
 
+Other variables are specific for the object they are in - such as these from the LEDs instance:
 
+* Number of LEDs (0x100) - gets the number of LEDs that can be controlled via this object instance
+* LED control (0x101) - control the state of the LEDs
+* LED set (0x102) - set the specific LED to on
+* LED clear (0x103) - set the specific LED to off
+
+The specific variables start at 0x100 while the common are between 0x00 and 0xXX.
 
 
 # Sparrow ID range
