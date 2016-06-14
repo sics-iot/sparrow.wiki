@@ -33,7 +33,7 @@ Running the discovery tool on it will show the following output:
 
      > ./tlvdiscovery.py fd00::212:4b00:615:9abf
      HOST:  fd00::212:4b00:615:9abf
-     Product label: Zoul RE-Mote  type: 0090da0301010501  instances: 5
+     Product label: Zoul RE-Mote  type: 70B3D57D53000001  instances: 5
      Booted at: 2016-06-14 19:57:56 - 4 sec 778 msec
      Instance 1: type: 0090da0303010010   Primary firmware
      Instance 2: type: 0090da0303010010   Backup firmware
