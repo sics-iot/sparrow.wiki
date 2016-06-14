@@ -61,4 +61,4 @@ Where the 24-bit ID is defining the type of the object and the prefix ensures th
 2. Object type - any functional object such as temperature sensor object, lamp object, etc.
 3. Product type - any type of product such as a Zolertia Re-mote or Yanzi LED Lamp
 
-## 
+The ID's starting with ´´0090da´´ are Yanzi Networks IDs with their own schema for the different types.
