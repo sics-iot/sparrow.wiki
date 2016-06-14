@@ -23,9 +23,11 @@ are the ones between 0xc0 and 0x100.
 A Sparrow IoT device have at least one instance - the instance zero. Using the Sparrow protocol (Encap and TLV) it is possible to discover what type of device it is and which object instance it implements. The Zolertia Re-mote example device have the following instances:
 
 * Instance Zero with product ID: XYZ.
-* Instance 1 with object ID: xxx-yyy (Flash instance) - primary image
-* Instance 2 with object ID: xxx-yyy (Flash instance) - secondary image
-* Instance 3 with object ID: xxx-yyy.
+* Instance 1 with object ID: 0090da0303010010 (Flash instance) - primary image
+* Instance 2 with object ID: 0090da0303010010 (Flash instance) - secondary image
+* Instance 3 with object ID: 0090da030201001e LEDs instance (control of the RGB LED)
+* Instance 4 with object ID: 0090da030201001d Button instance (the user button of Re-Mote)
+* Instance 5 with object ID: 0090da0303010023 Network statistics - data about the RPL network 
 
 Running the discovery tool on it will show the following output:
 
