@@ -1,7 +1,7 @@
 #The Sparrow Object Model
 The object model allow any IoT device describe itself via a set of object instances (similar to LWM2M). Any IoT device have one to N-instances and the first instance (called instance zero) is used for discovery of the device / product type and for device management.
 
-Each object consist defines a number of variables. Some are common with all Sparrow objects others are specific for the object type. Some of the common variables are for discovery and are listed below:
+Each object defines a number of variables. Some are common with all Sparrow objects others are specific for the object type. Some of the common variables are for discovery and are listed below:
 
 * Product/Object Type (0x00) - the object type (64-bit) - for instance zero it is a product type for other instances it is the object type.
 * Device Id (0x01) - only used in instance zero where it is defining the device ID (128-bit).
