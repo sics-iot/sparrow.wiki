@@ -64,7 +64,7 @@ first one will be used when booting.**
 
     >cd examples/zoul/remote
     >make images INC=0
-    >make upload-fast DST=<IP-address-of-the-RE-MOTE-node>
+    >make upload-fast DST=<IP-address-of-the-RE-Mote-node>
 
 The make rule `upload-fast` can be used for faster update of locally
 connected (single hop) nodes. The make rule `upload` uses a slower
