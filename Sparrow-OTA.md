@@ -45,10 +45,10 @@ Make sure the RE-Mote is connected via USB
 
     >make upload-rescue-image
 
-Now the RE-MOTE should be running an example application where it is
+Now the RE-Mote should be running an example application where it is
 possible to control the LEDs and listen to the user button using the
 Sparrow application layer. Make sure you have a border router running
-and wait for the RE-MOTE to connect to your network before trying to
+and wait for the RE-Mote to connect to your network before trying to
 communicate with the node.
 
 ## Program a Zolertia Zoul RE-MOTE over-the-air.
