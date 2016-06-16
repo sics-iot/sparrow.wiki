@@ -52,7 +52,14 @@ Unencrypted payload must be n * 4 bytes. Encrypted payload must be n * 16 bytes.
 Padding must be made with zeros.
 
 # TLV Format
-The standard TLV payload format is shown below:
+
+TLVs (Type-length-value) are used to read or write variables in the data model. They are sent
+in lists terminated by the Zero TLV (TLV with length zero). Each of the TLVs are on either
+the plain TLV format or the vector TLV format - both described below.
+
+    [ TLV1, TLV2 ..., TLV-n, Zero TLV]
+
+The plain TLV payload format is shown below:
 
      +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
      |Version|         Length        |            Variable           |
