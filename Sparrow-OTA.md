@@ -17,5 +17,5 @@ To create an image for a device do the following:
     ....
 
 The newly built image will be uploaded to the device with that
-specific address.
-
+specific address (this require you to have a border-router running
+using the prefix fd00::/64).
