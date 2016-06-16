@@ -62,9 +62,9 @@ during each day to mark the newly compiled image as newer than the
 previous image. If both images have the same date and same INC, the
 first one will be used when booting.**
 
->cd examples/zoul/remote
->make images INC=0
->make upload-fast DST=<IP-address-of-the-RE-MOTE-node>
+    >cd examples/zoul/remote
+    >make images INC=0
+    >make upload-fast DST=<IP-address-of-the-RE-MOTE-node>
 
 The make rule `upload-fast` can be used for faster update of locally
 connected (single hop) nodes. The make rule `upload` uses a slower
