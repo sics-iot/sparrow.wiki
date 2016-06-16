@@ -27,9 +27,9 @@ The variables starting at 0x100 are specific for the object they are in - such a
 * LED set (0x102) - set the specific LED to on
 * LED clear (0x103) - set the specific LED to off
 
-#### Other object type specific variables (0x200 - )
-
-Temporary variables, debug variables, and other variables that might not (yet) have a clear specification are usually placed in the range starting from 0x200. These variables are usually also specific for the object they are in.
+#### Experimental specific variables (0x200 - 0xFFFF)
+The range above 0x200 is intended for experimental variables that are not part of the object specification
+and might move or be removed. They are typically temporary variables, debug variables, and other variables that might not (yet) have a clear specification. These variables are also specific for the object they are in.
 
 # Sparrow Devices and Discovery
 A Sparrow IoT device have at least one instance - the instance zero. Using the Sparrow protocol (Encap and TLV) it is possible to discover what type of device it is and which object instances it implements. The Zolertia Re-mote example device have the following instances:
