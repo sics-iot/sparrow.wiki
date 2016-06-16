@@ -14,11 +14,11 @@ There are 5 mandatory variables that all object instances must support.
 * Object subtype (0x004) - the object subtype (32 bit)
 * Event Array (0x005) - 64 bit event information that describes if the object instance is armed, trigged, etc. For instance zero, it can be used to enable or disable events from all instances in this IoT device.
 
-#### Common variables (0x020 - 0x1ff)
+#### Common variables (0x020 - 0x0FF)
 
 There are a set of variables that are optional but common for all instances. If such a variable exists, it has the same specification regardless of which instance it belongs to. An example of such variable is the Unit Boot Timer (0x0c9) that gives the time since boot of the device.
 
-#### Object type specific variables (0x100 - 0x1ff)
+#### Object type specific variables (0x100 - 0x1FF)
 
 The variables starting at 0x100 are specific for the object they are in - such as these from the LEDs instance:
 
