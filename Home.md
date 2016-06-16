@@ -3,3 +3,9 @@ The Sparrow application layer is designed to be used on top of UDP and specifies
 Sparrow and it's open-source implementation for Contiki OS.
 
 Sparrow was designed and implemented by Yanzi Networks and have been open-sourced together with SICS Swedish ICT.
+
+# Supported platforms
+...
+
+# More to read
+...
