@@ -83,6 +83,21 @@ include some more parameters:
 Here the element offset is the starting element of the vector and the element
 count is the number of affected elements for this TLV and operation (Read/write).
 
+The different fields in the header are described below:
+
+* Version - the version of the header. Current version is 0.
+
+* Length - the length in 32-bit words including the TLV header. For example,
+a Length of 3 means that the TLV is in total 12 bytes long. A Length of 0 is not 
+a valid length and is reserved for Zero-TLV (termination of TLVs in the packet) and 
+MUST not be used to indicate length.
+
+* Variable - the variable (16-bit) that is to be read or written using this TLV (in the specified instance).
+There are 256 variables that are common to all instances (variable number 0-255) - they are the same for all
+instances so the first instance specific variable is 256 (0x100).
+
+* Instance - Each Sparrow device can have many different functional objects and this field correspond to an index to an instance of such an object. For example a typical Sparrow device will have instance 0 for management and two instances (1 and 2) for firmware images.
+
 * Op Code: Determines the type of access, if it is a read or a write for example. The table
  below shows the most common operations. Bit 0 indicates if it is a request or a response. A ’0’ means request and a ’1’ means response. Bit 7 in the opcode determines if access is a vector access.
    * 0x00 (0x80) Get request
