@@ -4,8 +4,11 @@ Sparrow and it's open-source implementation for Contiki OS.
 
 Sparrow was designed and implemented by Yanzi Networks and have been open-sourced together with SICS Swedish ICT.
 
-# Supported platforms
-...
+## Supported platforms
+
+* Zolertia Re-Mote
+
+* IoT-U10/42
 
 # More to read
 ...
