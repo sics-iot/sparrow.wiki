@@ -9,6 +9,3 @@ Sparrow was designed and implemented by Yanzi Networks and have been open-source
 * Zolertia Re-Mote
 
 * IoT-U10/42
-
-# More to read
-...
