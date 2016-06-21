@@ -7,39 +7,39 @@ Each object defines a number of variables. Some are common with all Sparrow obje
 
 There are 5 mandatory variables that all object instances must support.
 
-* Product/Object Type (0x000) - the object type (64 bit) - for instance zero it is a product type and for the other instances it is the object type.
-* Object Id (0x001) - the object identifier (128 bit) - for instance zero it is the unique device identifier (128 bit).
-* Object label (0x002) - a string describing the object
-* Number of sub-instances (0x003) - for instance zero it is the number of object instances in this IoT device excluding instance zero that always exists.
-* Object subtype (0x004) - the object subtype (32 bit)
-* Event Array (0x005) - 64 bit event information that describes if the object instance is armed, trigged, etc. For instance zero, it can be used to enable or disable events from all instances in this IoT device.
+| Variable | ID | Description |
+| --- | --- | ---
+| Product/Object Type | 0x000 | the object type (64 bit) - for instance zero it is a product type and for the other instances it is the object type |
+| Object Id | 0x001 | the object identifier (128 bit) - for instance zero it is the unique device identifier (128 bit) |
+| Object label | 0x002 | a string describing the object |
+| Number of sub-instances | 0x003 | for instance zero it is the number of object instances in this IoT device excluding instance zero that always exists |
+| Object subtype | 0x004 | the object subtype (32 bit) |
+| Event Array | 0x005 | 64 bit event information that describes if the object instance is armed, trigged, etc. For instance zero, it can be used to enable or disable events from all instances in this IoT device. |
 
 #### Common variables (0x020 - 0x0FF)
 
-There are a set of variables that are optional but common for all instances. If such a variable exists, it has the same specification regardless of which instance it belongs to. An example of such variable is the Unit Boot Timer (0x0c9) that gives the time since boot of the device.
+There is a set of variables that are optional but common for all instances. If such a variable exists, it has the same specification regardless of which instance it belongs to. An example of such variable is the Unit Boot Timer (0x0c9) that gives the time since boot of the device.
 
-#### Object type specific variables (0x100 - 0x1FF)
+#### Object type specific variables (0x100 - 0xFFFF)
 
 The variables starting at 0x100 are specific for the object they are in - such as these from the LEDs instance:
 
-* Number of LEDs (0x100) - gets the number of LEDs that can be controlled via this object instance
-* LED control (0x101) - control the state of the LEDs
-* LED set (0x102) - set the specific LED to on
-* LED clear (0x103) - set the specific LED to off
-
-#### Experimental specific variables (0x200 - 0xFFFF)
-The range above 0x200 is intended for experimental variables that are not part of the object specification
-and might move or be removed. They are typically temporary variables, debug variables, and other variables that might not (yet) have a clear specification. These variables are also specific for the object they are in.
+| Variable | ID | Description |
+| --- | --- | ---
+| Number of LEDs | 0x100 | gets the number of LEDs that can be controlled via this object instance |
+| LED control | 0x101 | control the state of the LEDs |
+| LED set | 0x102 | set the specific LED to on |
+| LED clear | 0x103 | set the specific LED to off |
 
 # Sparrow Devices and Discovery
 A Sparrow IoT device have at least one instance - the instance zero. Using the Sparrow protocol (Encap and TLV) it is possible to discover what type of device it is and which object instances it implements. The Zolertia Re-mote example device have the following instances:
 
-* Instance Zero with product type: 70b3d57d53000001.
-* Instance 1 with object type: 0090da0303010010 Flash instance (primary image)
-* Instance 2 with object type: 0090da0303010010 Flash instance (secondary image)
-* Instance 3 with object type: 0090da030201001e LEDs instance (control of the RGB LED)
-* Instance 4 with object type: 0090da030201001d Button instance (the user button of Re-Mote)
-* Instance 5 with object type: 0090da0303010023 Network statistics (data about the RPL network)
+* Instance Zero with product type: ``70b3d57d53000001``.
+* Instance 1 with object type: ``0090da0303010010 Flash instance`` (primary image)
+* Instance 2 with object type: ``0090da0303010010 Flash instance`` (secondary image)
+* Instance 3 with object type: ``0090da030201001e LEDs instance`` (control of the RGB LED)
+* Instance 4 with object type: ``0090da030201001d Button instance`` (the user button of Re-Mote)
+* Instance 5 with object type: ``0090da0303010023 Network statistics`` (data about the RPL network)
 
 Running the discovery tool on it will show the following output:
 
