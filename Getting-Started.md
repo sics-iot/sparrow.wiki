@@ -23,14 +23,10 @@ discovered (e.g. read out type of object, and other parameters).
 # Using Sparrow
 
 Start by checking out needed submodules. Contiki OS is included as a
-git submodule.
+git submodule (and recursive is used to get Contiki's submodules out).
 
     > cd sparrow
-    > git submodule update --init
-
-Also checkout the submodules inside Contiki OS.
-
-    > (cd contiki && git submodule update --init)
+    > git submodule update --init --recursive
 
 # Sparrow OTA
 
