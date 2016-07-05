@@ -24,6 +24,7 @@ The Sparrow serial radio is based on the Contiki serial radio or slip-radio but 
 
 To program a device with the serial radio go to the directory products/sparrow-serial-radio and build images and upload to the device (or build a regular firmware and program over USB).
 
+    >cd products/sparrow-serial-radio
     >make images TARGET=zoul-sparrow BOARD=remote
     [...]
     cp serial-radio.elf serial-radio.zoul-sparrow
