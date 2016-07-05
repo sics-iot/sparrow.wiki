@@ -37,12 +37,11 @@ Now there is an image built - either upload that via regular OTA / serial. The b
 If you do not have any boot loader and OTA available on the ReMote you can program it
 using the rescue image that can be produced using:
 
-    > make IMAGE=1
-    > make rescue-image
+    > make IMAGE=1 TARGET=zoul-sparrow BOARD=remote
+    > make rescue-image TARGET=zoul-sparrow BOARD=remote
 
 Make sure the RE-MOTE is connected via USB
 
-    > make upload-rescue-image
+    > make upload-rescue-image TARGET=zoul-sparrow BOARD=remote
 
  
-
