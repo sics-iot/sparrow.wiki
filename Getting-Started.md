@@ -78,6 +78,10 @@ Sparrow application layer. Make sure you have a border router running
 and wait for the RE-MOTE to connect to your network before trying to
 communicate with the node.
 
+To see when the node is joined you can use:
+
+
+
 ## Program a Zolertia Zoul RE-MOTE over-the-air.
 
 Start by creating an image archive for OTA. An image archive contains
