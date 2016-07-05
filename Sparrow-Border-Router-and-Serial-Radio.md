@@ -27,9 +27,8 @@ To program a device with the serial radio go to the directory products/sparrow-s
     >cd products/sparrow-serial-radio
     >make images TARGET=zoul-sparrow BOARD=remote
     [...]
-    cp serial-radio.elf serial-radio.zoul-sparrow
-    rm serial-radio.co obj_zoul-sparrow/startup-gcc.o
     Creating image archive for serial-radio.images INC=0
+    >
 
 Now there is an image built - either upload that via regular OTA / serial. The below show how to upgrade if you have the (old) serial radio already running via a sparrow-border-router:
    
