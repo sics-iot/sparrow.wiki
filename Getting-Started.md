@@ -80,7 +80,17 @@ communicate with the node.
 
 To see when the node is joined you can use:
 
+    >wget -qO- http://[fd02::212:4b00:60e:772]/r
+     fd02::212:4b00:615:9b95
 
+The address to do wget to is the one that the border router prints at start.
+In this case there is a node joined and given that this is a Zolertia ReMote the
+LEDs can be toggled using a python script. The python scripts are in the folder tools/sparrow
+
+    >cd tools/sparrow
+    >./leds.py fd02::212:4b00:615:9b95 toggle 1
+
+This should toggle the red LED (or the red color on the ReMote).
 
 ## Program a Zolertia Zoul RE-MOTE over-the-air.
 
