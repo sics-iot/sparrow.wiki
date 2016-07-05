@@ -10,9 +10,12 @@ and fixes.
 
 The Sparrow border is in the directory products/sparrow-border-router and can be run using:
 
+    >cd products/sparrow-border-router
     >make connect-full PORT=/dev/tty<Your-Serial-Radio>
     >...
 
+Note: This assumes that you already have a Sparrow serial radio attached in a USB port. Read
+next section on how to program a device with the serial radio firmware.
 
 # Sparrow Serial Radio
 The Sparrow serial radio is based on the Contiki serial radio or slip-radio but improved with a more advanced protocol for configuring the radio and CRC32 over the link to detect bad packets. It is also improved so that it can be reprogrammed using TLV's and the same OTA mechanism over the serial link.
