@@ -13,4 +13,4 @@ over the air reprogramming.
 
 * Zolertia Re-Mote
 
-* IoT-U10/42
+* Yanzi IoT-U10/42
