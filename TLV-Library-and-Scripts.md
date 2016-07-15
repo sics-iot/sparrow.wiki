@@ -1,4 +1,4 @@
-All the Sparrow devices, including the IoT-U10 or Zolertia Re-Mote running Sparrow, make use of the Sparrow Application Layer which enable resource discovery and other things - including firmware upgrade over the air (OTA). The tools and scripts available for accessing the Sparrow Application Layer are available in ```tools/sparrow```.
+All the Sparrow devices, including the Yanzi IoT-U10 or Zolertia Re-Mote running Sparrow, make use of the Sparrow Application Layer which enable resource discovery and other things - including firmware upgrade over the air (OTA). The tools and scripts available for accessing the Sparrow Application Layer are available in ```tools/sparrow```.
 
 ## TLV library
 The TLV library is used for all the discovery scripts, set/read scripts and the demo software.
