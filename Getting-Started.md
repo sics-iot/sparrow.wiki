@@ -36,9 +36,9 @@ OTA images and to upload these images.
 To create an image for a device do the following:
 
     > cd examples/felicia/iot-u10
-    > make images TARGET=felicia BOARD=iot-u10
+    > make images
     > ....
-    > make upload DST=fd00::1234:1234:1234:1234
+    > make upload-fast DST=fd00::1234:1234:1234:1234
     > ....
 
 The newly built image will be uploaded to the device with that
@@ -57,12 +57,9 @@ application.
 
 ## Program a Zolertia Zoul RE-MOTE with rescue-image
 
-**NOTE: The Sparrow bootloader for CC2538 currently only works when
-  compiled using arm-none-eabi-gcc (Sourcery G++ Lite) 4.3.2. The
-  application on the other hand can be built with any modern ARM
-  compiler. To ease use, a prebuilt bootloader binary is included and
-  used by default when building rescue images for CC2538 based
-  platforms.***
+To ease use, a prebuilt Sparrow bootloader binary is included and used by default when building rescue images for CC2538 based platforms. The source code for the bootloader is available in `cpu/cc2538/bootloader`.
+
+First create a rescue-image that includes the bootloader.
 
     > cd examples/zoul/remote
     > make IMAGE=1
@@ -80,17 +77,17 @@ communicate with the node.
 
 To see when the node is joined you can use:
 
-    >wget -qO- http://[fd02::212:4b00:60e:772]/r
-     fd02::212:4b00:615:9b95
+    > wget -qO- http://[fd02::212:4b00:60e:772]/r
+    fd02::212:4b00:615:9b95
 
 The address to do wget to is the one that the border router prints at start.
-In this case there is a node joined and given that this is a Zolertia ReMote the
-LEDs can be toggled using a python script. The python scripts are in the folder tools/sparrow
+In this case there is a node joined and given that this is a Zolertia RE-MOTE the
+LEDs can be toggled using a Python script. The Python scripts are in the folder `tools/sparrow`.
 
-    >cd tools/sparrow
-    >./leds.py fd02::212:4b00:615:9b95 toggle 1
+    > cd tools/sparrow
+    > ./leds.py fd02::212:4b00:615:9b95 toggle 1
 
-This should toggle the red LED (or the red color on the ReMote).
+This should toggle the blue LED (or the blue color on the ReMote).
 
 ## Program a Zolertia Zoul RE-MOTE over-the-air.
 
@@ -109,5 +106,37 @@ first one will be used when booting.**
 
 The make rule `upload-fast` can be used for faster update of locally
 connected (single hop) nodes. The make rule `upload` uses a slower
-update process that should be used for multihop networks or to avoid
+update process that can be used for multihop networks or to avoid
 affecting the network during updates.
+
+During bootup, before the application is started, the Zoul RE-MOTE
+will blink once if booting on the first image, and twice if booting on
+the second image.
+
+## Run Sparrow Border Router
+
+Make sure a Sparrow Serial Radio is connected (see below how to program a Zolertia Zoul RE-MOTE as serial radio).
+
+    > cd products/sparrow-border-router
+    > make connect-full
+
+If there are multiple nodes connected or the border router does not find the right device, the serial device to use can be specified using `PORT`.
+
+    > make connect-full PORT=/dev/tty.SLAB_USBtoUART
+
+## Program a Zolertia Zoul RE-MOTE as a Sparrow Serial Radio
+
+The Sparrow Serial Radio is used by the Sparrow Border Router to communicate with nodes over radio.
+
+    > cd products/sparrow-serial-radio
+    > make TARGET=zoul-sparrow BOARD=remote IMAGE=1
+    > make TARGET=zoul-sparrow BOARD=remote rescue-image
+    > make TARGET=zoul-sparrow BOARD=remote upload-rescue-image
+
+## Update a Zolertia Zoul RE-MOTE serial radio
+
+A serial-radio can be updated via the border router in the same way that nodes can be updated via OTA. Make sure a Sparrow Border Router is running and connected to a serial radio.
+
+    > cd products/sparrow-serial-radio
+    > make TARGET=zoul-sparrow BOARD=remote images INC=1
+    > make TARGET=zoul-sparrow BOARD=remote upload-local
