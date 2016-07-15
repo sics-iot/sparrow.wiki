@@ -1,7 +1,7 @@
-All the Sparrow devices, including the IoT-U10 or Zolertia Re-Mote running Sparrow, make use of the Sparrow application layer which enable resource discovery and other things - including firmware upgrade over the air (OTA). The tools and scripts available for accessing the Sparrow application layer are available in ```tools/sparrow```.
+All the Sparrow devices, including the IoT-U10 or Zolertia Re-Mote running Sparrow, make use of the Sparrow Application Layer which enable resource discovery and other things - including firmware upgrade over the air (OTA). The tools and scripts available for accessing the Sparrow Application Layer are available in ```tools/sparrow```.
 
 ## TLV library
-For all the discovery scripts, set/read scripts and the demo software the TLV library is used.
+The TLV library is used for all the discovery scripts, set/read scripts and the demo software.
 This library implements the Sparrow TLV and Encap (encapsulation) protocols.
 
 ## TLV Scripts
@@ -35,22 +35,27 @@ with their type and label plus some of the variables automatically read by the s
 
 If the ```tlvdiscovery.py``` is run with the argument ```-v```, it will show more verbose information including the version of the installed firmwares and which firmware is currently running.
 
+    Instance 1: type: 0090da0303010010   Primary firmware
+    	Version:    0090da028fc0ef40    untagged-20160715 inc: 0
+    	Image Type: 70b3d57d51000001    Status: upgradable
+    Instance 2: type: 0090da0303010010   Backup firmware
+    	Version:    0090da028fc0ef41    untagged-20160715a inc: 1
+    	Image Type: 70b3d57d51000001    Status: active
+
 ## Radio Sniffer
 
-The ```tools/sparrow/sniff.py``` script requires a [Sparrow Border Router](Sparrow-Border-Router) to be running with a [Sparrow Serial Radio](Sparrow-Serial-Radio) and it can re-configure the serial radio to perform radio packet sniffing. When sniffing it will produce a PCAP file with all radio packets it hears and this file can be imported in [Wireshark](https://www.wireshark.org/).
+The ```tools/sparrow/sniff.py``` script requires a [Sparrow Border Router](Sparrow Border Router and Serial Radio) to be running with a Sparrow Serial Radio and it can re-configure the serial radio to act as a radio packet sniffer. When sniffing it will produce a PCAP file with all radio packets it hears and this file can be imported in [Wireshark](https://www.wireshark.org/).
 
-     > tools/sparrow/sniff.py -t 15
+     > tools/sparrow/sniff.py -t 15 -o capture.pcap
      Configuring radio for sniffing (border router will not work during capture)
      Capturing capture.pcap
 
-This will run the packet sniffer for 15 seconds. After this there will be a file capture.pcap in the current directory. It is also possible to save the PCAP to another file using the argument ```-o filename```.
+This will run the packet sniffer for 15 seconds. After this there will be a file capture.pcap in the current directory with the PCAP data.
 
-The radio sniffer can also send the radio packets directly to Wireshark in real time instead of first saving the data to a file. This will run the radio sniffer for 320 seconds and send the data to Wireshark.
+The radio sniffer can also send the radio packets directly to Wireshark in real time instead of first saving the data to a file. This will run the radio sniffer and send the data to Wireshark.
 
-    > tools/sparrow/sniff.py -s -t 320 | wireshark -k -i - 
-
-Note: if you kill the ```sniff.py``` script before it is done, the serial radio might remain in radio sniffer mode and no longer work as normal router. If this happens, simply run the ```sniff.py``` script again and let it finish.
+    > tools/sparrow/sniff.py -s | wireshark -k -i -
 
 ## TLV Upgrade
 
-The ```tools/sparrow/tlvupgrade.py``` script is a Python program that is used for sending full firmware images to the nodes in order to upgrade the complete software of the node. See the [upgrade page](Process-of-updating-router-and-nodes) for more information how to upgrade the software on nodes.
+The Python script ```tools/sparrow/tlvupgrade.py``` is used for sending full firmware images to the nodes in order to upgrade the complete software of the node. See the [upgrade page](Process-of-updating-router-and-nodes) for more information how to upgrade the software on nodes.
