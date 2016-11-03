@@ -4,4 +4,5 @@
 * LLSEC support for automatic dual-op mode
 * DTLS support for CoAP
 * TSCH support on iot-u10/Re-mote
+* New clock configuration for CC2538
 * Add a command line option for sparrow-border-router to enable netscan's beacon reponse
