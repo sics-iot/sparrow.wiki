@@ -6,4 +6,4 @@
 * TSCH support on iot-u10/Re-mote
 * New clock configuration for CC2538
 * Add a command line option for sparrow-border-router to enable netscan's beacon reponse
-* Adaptive CCA for radio driver (Work in progress)
+* Adaptive CCA threshold for radio driver (Work in progress)
