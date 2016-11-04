@@ -1,6 +1,6 @@
 * Rebasing sparrow to latest Contiki _**(Done, need testing)**_
 * Improved LLSEC with multiple keys and run-time security managements
-* Add a board type for CC253EM in 'Felicia' platform _**(Done, will be merged after rebasing Contiki)**_
+* Add a board type for CC253EM in 'Felicia' platform _**(Done)**_
 * LLSEC support for automatic dual-op mode
 * DTLS support for CoAP _**(Work in progress)**_
 * TSCH support on iot-u10/Re-mote
