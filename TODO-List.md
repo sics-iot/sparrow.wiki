@@ -5,5 +5,5 @@
 * DTLS support for CoAP _**(Work in progress)**_
 * TSCH support on iot-u10/Re-mote
 * New clock configuration for CC2538
-* Add a command line option for sparrow-border-router to enable netscan's beacon reponse
+* Add a command line option for sparrow-border-router to enable netscan's beacon response
 * Adaptive CCA threshold for radio driver _**(Work in progress)**_
