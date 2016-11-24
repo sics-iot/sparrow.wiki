@@ -1,6 +1,6 @@
 TODO
 
-* Cleanup naming of WITH_<FEATURE> and HAVE_<FEATURE> in all makefiles and code. In make it should be MAKE_WITH_<FEATURE> and in C files WITH_<FEATURE>.
+* Cleanup naming of ``WITH_<FEATURE>`` and ``HAVE_<FEATURE>`` in all makefiles and code. In make it should be ``MAKE_WITH_<FEATURE>`` and in C files WITH_``<FEATURE>``.
 * Improved LLSEC with multiple keys and run-time security managements
 * Add a board type for CC253EM in 'Felicia' platform _**(Done)**_
 * LLSEC support for automatic dual-op mode
