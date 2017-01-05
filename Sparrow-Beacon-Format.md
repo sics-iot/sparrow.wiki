@@ -29,6 +29,7 @@ Specification of the types are as follows:
 * Type - a single byte type representing the type of the field - defined types are:
   * 0x01 - 6LoWPAN network type - signalling a 6lowpan network. Data is always: 0x02, 0x01
   * 0x02 - OUI defined format.
+  * 0x03 Location identifier EUI64. Data is 8 bytes EUI64.
   * 0x04 - Probe destination - a host that should be probed for detecting a sparrow enabled server. 6 bytes for IPv4 and 18 bytes for IPv6 (host + port).
   * 0x06 - OUI-36bit defined format.
   * 0x07 - IPv6 Service - a service of a specific type including IPv6 and port for the service host.
@@ -74,6 +75,5 @@ For Yanzi - that owns the OUI 0x00 0x90 0xDA using Yanzi-type 1 and a 4-byte val
 Note that there is no need for an extra length within the OUI-based TLV as the T is just extended to
 include the OUI + and extra type. For an OUI-36 there will be two extra bytes defining the full OUI.
 (followed by the type byte).
-
 
 
