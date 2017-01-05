@@ -32,7 +32,7 @@ examples/sparrow/ directory.
     ...
 
 
-![Node List](/images/node-list.png)
+![Node List](images/node-list.png)
     
 
 
