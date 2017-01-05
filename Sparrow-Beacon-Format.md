@@ -31,8 +31,8 @@ Specification of the types are as follows:
   * 0x02 - OUI defined format.
   * 0x03 - Location/Network identifier EUI64. Data is 8 bytes EUI64.
   * 0x04 - Probe destination (not used in Sparrow)
-  * 0x05 ETX * 128 of node transmitting this beacon reply. 16 bit unsigned integer in network byte 
-         order, representing the fixed point value of ETX * 128 (not used in Sparrow)
+  * 0x05 - ETX * 128 of node transmitting this beacon reply. 16 bit unsigned integer in network byte 
+           order, representing the fixed point value of ETX * 128 (not used in Sparrow)
   * 0x06 - OUI-36bit defined format.
   * 0x07 - IPv6 Service - a service of a specific type including IPv6 and port for the service host.
 
