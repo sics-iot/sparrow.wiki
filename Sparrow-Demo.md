@@ -12,6 +12,27 @@ First start up a border router (using a serial radio) on your machine. Then move
 examples/sparrow/ directory.
 
     ./wsdemoserver.py
+    Product label: border router
+    instance: 1  type: 0090da0303010010   Primary firmware
+    instance: 2  type: 0090da0303010010   Backup firmware
+    instance: 3  type: 0090da0303010014   802.15.4 radio
+    instance: 4  type: 0090da0302010015   Routing table
+    	Router address: fd02::212:4b00:60d:b1ea
+	Network prefix: fd02::
+	Network address: fd02::1
+    instance: 5  type: 0090da0303010022   Border Router Management
+    instance: 6  type: 0090da0303010023   Network Statistics
+    Setting beacon with length 40 in instance 3
+	fe02010a020090da0100001b5818020090da03fd020000000000000000000000000001115c000000
+    Starting demo server
+    httpd: forward prefix set to "fd02::"
+    httpd: serving at port 8000
+    WS Server state initialized.
+    Device server started at [fd02::1]:4444
+    ...
+
+
+
     
 
 
