@@ -133,6 +133,10 @@ The Sparrow Serial Radio is used by the Sparrow Border Router to communicate wit
     > make TARGET=zoul-sparrow BOARD=remote rescue-image
     > make TARGET=zoul-sparrow BOARD=remote upload-rescue-image
 
+NOTE: if you are using the firefly you need to make the image with 
+    > make DEFINES=WITH_UART=1 TARGET=zoul-sparrow BOARD=firefly IMAGE=1
+
+
 ## Update a Zolertia Zoul RE-MOTE serial radio
 
 A serial-radio can be updated via the border router in the same way that nodes can be updated via OTA. Make sure a Sparrow Border Router is running and connected to a serial radio.
