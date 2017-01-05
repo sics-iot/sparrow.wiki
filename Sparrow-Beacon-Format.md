@@ -29,7 +29,7 @@ Specification of the types are as follows:
 * Type - a single byte type representing the type of the field - defined types are:
   * 0x01 - 6LoWPAN network type - signalling a 6lowpan network. Data is always: 0x02, 0x01
   * 0x02 - OUI defined format.
-  * 0x03 Location identifier EUI64. Data is 8 bytes EUI64.
+  * 0x03 - Location/Network identifier EUI64. Data is 8 bytes EUI64.
   * 0x04 - Probe destination - a host that should be probed for detecting a sparrow enabled server. 6 bytes for IPv4 and 18 bytes for IPv6 (host + port).
   * 0x06 - OUI-36bit defined format.
   * 0x07 - IPv6 Service - a service of a specific type including IPv6 and port for the service host.
