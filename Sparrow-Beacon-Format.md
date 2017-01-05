@@ -30,6 +30,7 @@ Specification of the types are as follows:
   * 0x01 - 6LoWPAN network type - signalling a 6lowpan network. Data is always: 0x02, 0x01
   * 0x02 - OUI defined format.
   * 0x04 - Probe destination - a host that should be probed for detecting a sparrow enabled server. 6 bytes for IPv4 and 18 bytes for IPv6 (host + port).
+  * 0x06 - OUI-36bit defined format.
 * Value - a byte sequence that is defined by the type field.
 
 
@@ -42,4 +43,18 @@ The Probe destination address and port encoded in 18 bytes when running Sparrow 
 
 
 # OUI-based payload format
-...
+The OUI-based payload is based on the OUI of the defining part. Yanzi Networks have defined a set of OUI-based
+types and SICS has acquired a OUI-36 range for use with Sparrow to define new types. Normally an OUI is 3-bytes, e.g. 24-bits. Then the 0x02 type is used and the first few bytes of the data will then be a part of the type.
+For Yanzi - that owns the OUI 0x00 0x90 0xDA using Yanzi-type 1 and a 4-byte value would be:
+         
+      |  L |  T |      OUI     |  T   V1   V2   V3   V4 |
+       0x10 0x02 0x00 0x90 0xDA 0x01 0x01 0x02 0x03 0x04
+
+
+Note that there is no need for an extra length within the OUI-based TLV as the T is just extended to
+include the OUI + and extra type. For an OUI-36 there will be two extra bytes defining the full OUI.
+(followed by the type byte).
+
+
+
+
