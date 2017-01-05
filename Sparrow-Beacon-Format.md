@@ -31,3 +31,13 @@ Specification of the types are as follows:
   * 0x02 - OUI defined format.
   * 0x04 - Probe destination - a host that should be probed for detecting a sparrow enabled server. 6 bytes for IPv4 and 18 bytes for IPv6 (host + port).
 * Value - a byte sequence that is defined by the type field.
+
+
+The Probe destination address and port encoded in 18 bytes when running Sparrow over 6LoWPAN.
+
+                   Address                                     port
+      +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+      |             16 bytes                          |         2 bytes       |
+      +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+
