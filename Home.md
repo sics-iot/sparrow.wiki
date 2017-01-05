@@ -20,7 +20,7 @@ over the air reprogramming.
 ## Tools and Software
 Sparrow also adds some tools and software for setting up 6LoWPAN networks and over the air programming
 
-* Sparrow Borded Router - for creating a 6LoWPAN network and hooking it up to a local IP-stack via a tun interface. This enables 6LoWPAN nodes to communicate with software on the PC / Gateway.
+* Sparrow Border Router - for creating a 6LoWPAN network and hooking it up to a local IP-stack via a tun interface. This enables 6LoWPAN nodes to communicate with software on the PC / Gateway.
 
 * Sparrow Serial Radio - a significantly upgraded serial radio compared with the Contiki slip radio. Needed by the border router to enable the 6LoWPAN radio interface.
 
