@@ -31,6 +31,8 @@ Specification of the types are as follows:
   * 0x02 - OUI defined format.
   * 0x04 - Probe destination - a host that should be probed for detecting a sparrow enabled server. 6 bytes for IPv4 and 18 bytes for IPv6 (host + port).
   * 0x06 - OUI-36bit defined format.
+  * 0x07 - IPv6 Service - a service of a specific type including IPv6 and port for the service host.
+
 * Value - a byte sequence that is defined by the type field.
 
 
@@ -40,6 +42,24 @@ The Probe destination address and port encoded in 18 bytes when running Sparrow 
       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
       |             16 bytes                          |         2 bytes       |
       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+
+
+The service description contains type, address and port encoded in 19 bytes.
+
+            Type             Address                            port
+      +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+      |     1 byte |       16 bytes                   |         2 bytes       |
+      +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+This include the type argument that describe which type of service that is in the 6LoWPAN network.
+
+Types:
+*  0x01 - LWM2M server (CoAP)
+*  0x02 - LWM2M server (CoAPs)
+*  0x03 - LWM2M bootstrap server (CoAP)
+*  0x04 - LWM2M bootstrap server (CoAPs)
+*  0x05 - Sparrow device server (UDP / Encap)
 
 
 # OUI-based payload format
@@ -54,7 +74,6 @@ For Yanzi - that owns the OUI 0x00 0x90 0xDA using Yanzi-type 1 and a 4-byte val
 Note that there is no need for an extra length within the OUI-based TLV as the T is just extended to
 include the OUI + and extra type. For an OUI-36 there will be two extra bytes defining the full OUI.
 (followed by the type byte).
-
 
 
 
