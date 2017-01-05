@@ -134,6 +134,7 @@ The Sparrow Serial Radio is used by the Sparrow Border Router to communicate wit
     > make TARGET=zoul-sparrow BOARD=remote upload-rescue-image
 
 NOTE: if you are using the firefly you need to make the image with 
+
     > make DEFINES=WITH_UART=1 TARGET=zoul-sparrow BOARD=firefly IMAGE=1
 
 
