@@ -6,6 +6,7 @@ TODO
 * New clock configuration for CC2538
 * Adaptive CCA threshold for radio driver _**(Work in progress)**_
 * Derived LWM2M server address from RPL root information
+* Use non-storing mode as default (or at least as Make option).
 
 Done
 * Add a command line option for sparrow-border-router to enable netscan's beacon response
