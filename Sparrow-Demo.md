@@ -31,9 +31,15 @@ examples/sparrow/ directory.
     Device server started at [fd02::1]:4444
     ...
 
+When the server is started browse to http://localhost:8000 and there should be a
+web-server with a few pages allowing listing of IoT devices attached to the 6LoWPAN
+network and some buttons for controlling the devices - when they are sparrow devices.
+The node listing page looks like the below screenshot:
 
-
+![Node List](images/node-list.png)
     
+In this case there are two Zolertia Re-Mote nodes in the network.
+
 
 
 
