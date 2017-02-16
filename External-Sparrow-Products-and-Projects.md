@@ -1,1 +1,2 @@
-[link to the Zolertia G/W]
+Using Sparrow on Zolertias devices:
+* [Zolertia Sparrow](https://github.com/Zolertia/Resources/wiki/Sparrow)
