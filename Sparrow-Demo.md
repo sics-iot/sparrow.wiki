@@ -38,7 +38,20 @@ The node listing page looks like the below screenshot:
 
 ![Node List](images/node-list.png)
     
-In this case there are two Zolertia Re-Mote nodes in the network.
+In this case there are two Zolertia Re-Mote nodes in the network. Other types of nodes 
+will also show up in the list but if they do not support the full discovery protocol
+there will be less information in the table.
+
+There is also a topology view that will show a topology of the connected nodes. Note that
+this view is only fully visible if you are running sparrow nodes that provide some basic
+statistics about the network. So other nodes just running 6LoWPAN / Contiki will not be
+seen in the topology.
+
+The border router and serial radio page list some information about the serial radio and
+the current channel, pan ID, etc. You can also from this page set channels, pan ID, 
+security keys, etc. 
+
+![BR-and-SR](images/br-and-sr.png)
 
 
 
