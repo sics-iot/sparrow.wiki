@@ -58,6 +58,6 @@ router and run a 3D RSSI scanner (see screenshot below). Note: using SR as a sni
 will re-configure it in such a way that it will loose traffic from connected nodes during the 
 reconfiguration.
 
-![rssi-scan](images/br-and-sr.png)
+![rssi-scan](images/rssi-scan.png)
 
 The 3D RSSI scanner will show which channels are used and not.
