@@ -53,7 +53,11 @@ security keys, etc.
 
 ![BR-and-SR](images/br-and-sr.png)
 
+You can also turn the serial radio into a sniffer to see packets in hex-dump, ping the border
+router and run a 3D RSSI scanner (see screenshot below). Note: using SR as a sniffer or RSSI scanner
+will re-configure it in such a way that it will loose traffic from connected nodes during the 
+reconfiguration.
 
+![rssi-scan](images/br-and-sr.png)
 
-
-
+The 3D RSSI scanner will show which channels are used and not.
