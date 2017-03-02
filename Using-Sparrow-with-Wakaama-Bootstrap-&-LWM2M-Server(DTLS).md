@@ -14,8 +14,10 @@ Flash the image into Zolertia RE-MOTE. Note that the firmware supports LWM2M wit
 ##  Setting up bootstrap & LWM2M server
 ### Getting Wakaama's source
     $ git clone https://github.com/sics-iot/wakaama.git sparrow-wakaama
-### Prepare binary folders for bootstrap & LWM2M server executables
     $ cd sparrow-wakaama
+    $ git fetch origin
+    $ git checkout -b sparrow-lwm2m origin/sparrow-lwm2m
+### Prepare binary folders for bootstrap & LWM2M server executables
     $ mkdir bootstrapserver-bin
     $ mkdir lwm2mserver-bin
 ### Compile & build bootstrap server
