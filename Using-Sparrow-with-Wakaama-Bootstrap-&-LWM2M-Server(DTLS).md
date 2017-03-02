@@ -1,0 +1,1 @@
+# Setting Up Wakaama Bootstrap & LWM2M Server
