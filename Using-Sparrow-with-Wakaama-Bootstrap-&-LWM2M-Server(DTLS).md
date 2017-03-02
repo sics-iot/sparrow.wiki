@@ -24,7 +24,7 @@ DTLS requires **_tinydtls_** submodule. Use the following commands to retrieve t
     $ git submodule update
 
 ### Compile & build LWM2M server with DTLS support
-In git root directory _**sparrow-wakaama**_, do the following :
+In git root directory _**sparrow-wakaama**_, do the following:
 
     $ mkdir lwm2mserver-dtls-bin
     $ cd lwm2mserver-dtls-bin
@@ -92,29 +92,77 @@ You can either change it to use LWM2M server without security (no DTLS) by chang
 
     Server=1
 
-Or using LWM2M server with security (DTLS enabled) :
+Or using LWM2M server with security (DTLS enabled):
 
     Server=3
 
-##  Running & Using Wakaama's bootstrap & LWM2M server
-To run bootstrap server, do the following :
+##  Running Wakaama's bootstrap & LWM2M server
+To run bootstrap server, do the following:
 
     $ cd bootstrapserver-bin
     $ ./bootstrap_server -f bootstrap_server.ini
 
 Start the LWM2M server according to the settings in _**bootstrap_server.ini**_.
 
-To start LWM2M server (no DTLS), do the following :
+To start LWM2M server (no DTLS), do the following:
 
     $ cd lwm2mserver-bin
     $ ./lwm2mserver
 
-Or to start LWM2M server with DTLS, do the following :
+Or to start LWM2M server with DTLS, do the following:
 
     $ cd lwm2mserver-dtls-bin
     $ ./lwm2mserver
 
-Any sensor nodes(_**Zolertia RE-MOTE**_) running Sparrow shall connect to the bootstrap server as shown below:
+Any sensor nodes(_**Zolertia RE-MOTE**_) running Sparrow shall connect to the bootstrap server and then register to LWM2M server as shown below:
+
+    New Client #0 registered.
+    Client #0:
+            name: "Zolertia RE-M-4B00060DB265"
+    	    binding: "Not specified"
+            lifetime: 86400 sec
+            objects: /0/3, /3/0, /3200/0, /3303/0, /3311/0, /3311/1, /3311/2,
+    
+    >
+In the example above, the Zolertia RE-MOTE is registered as first LWM2M client in the LWM2M server which start number '0'.
+
+##  Using LWM2M server to interact with the Zolertia RE-MOTE
+
+Here are a few basic examples to interact with the first LWM2M client(_**#0**_):
+
+To get temperature reading:
+
+    > read 0 /3303/0/5700
+    Client #0 /3303/0/5700 : 2.05 (COAP_205_CONTENT)
+    5 bytes received of type text/plain:
+    33 32 2E 33  37  32.37
+
+To turn on the red LED on Zolertia-REMOTE:
+
+    > write 0 /3311/0/5850 1
+    Client #0 /3311/0/5850 : 2.04 (COAP_204_CHANGED)
+
+To turn off the red LED on Zolertia-REMOTE:
+
+    > write 0 /3311/0/5850 0
+    Client #0 /3311/0/5850 : 2.04 (COAP_204_CHANGED)
+
+For green and blue LEDs just use _**/3311/1/5850**_ and _**/3311/2/5850**_ respectively.
+
+To read button state on Zolertia-REMOTE:
+
+    > read 0 /3200/0/5500
+    Client #0 /3200/0/5500 : 2.05 (COAP_205_CONTENT)
+    1 bytes received of type text/plain:
+    30 0
+
+If the button is pressed, the result will be _**'0'**_ otherwise _**'1'**_.
+
+
+
+
+
+
 
 
 
