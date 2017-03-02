@@ -100,7 +100,7 @@ Next step is to configure which LWM2M server for the sensor nodes to connect. By
     Delete=/1
     Server=2
 
-You can either change it to use LWM2M server without security (no DTLS) by changing the setting to:
+You need to either change it to use LWM2M server without security (no DTLS) by changing the setting to:
 
     Server=1
 
