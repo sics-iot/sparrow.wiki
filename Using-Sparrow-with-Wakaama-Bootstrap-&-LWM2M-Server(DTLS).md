@@ -1,4 +1,4 @@
-This guide shows how to connect sensor nodes(**Zolertia's RE-MOTE**) running Sparrow to Wakaama's bootstrap & LWM2M server.
+This guide shows how to get sensor nodes(**Zolertia's RE-MOTE**) running Sparrow to work with Wakaama's bootstrap and LWM2M server.
 
 ## Building firmware for Zolertia RE-MOTE with LWM2M+DTLS support
 In the sparrow source root directory:
