@@ -1,4 +1,16 @@
 This guide shows you how to connect sensor nodes(**Zolertia's RE-MOTE**) running Sparrow to Wakaama's bootstrap & LWM2M server.
+
+## Building firmware for Zolertia RE-MOTE with LWM2M+DTLS support
+In the sparrow source root directory:
+
+    $ cd examples/zoul/remote
+    $ make MAKE_WITH_IPSO=1 MAKE_WITH_DTLS=1 IMAGE=1
+    $ make rescue-image
+
+**NOTE**: If your Zolertia RE-MOTE is Rev-B, please add _**BOARD=remote-revb**_ in the _make_ command.
+
+Flash the image into Zolertia RE-MOTE. Note that the firmware supports LWM2M with and without DTLS.
+
 ##  Setting up bootstrap & LWM2M server
 ### Getting Wakaama's source
     $ git clone https://github.com/sics-iot/wakaama.git sparrow-wakaama
@@ -37,7 +49,7 @@ Copy the bootstrap server configuration file from the source directory to the bo
     $ cd bootstrapserver-bin
     $ cp ../examples/bootstrap_server/bootstrap_server.ini  .
 
-Below are some server settings in the bootstrap configuration file:
+Below are the server settings in the bootstrap configuration file:
 
     # Information on a LWM2M server running on localhost
     # typically the wakaama test server
@@ -74,7 +86,7 @@ By default, Sparrow's node is pre-configured to connect to the bootstrap & LWM2M
 
     #define LWM2M_SERVER_ADDRESS "youripv6address" 
 
-in Sparrow source for Zolertia's RE-MOTE (_**examples/zoul/remote/project-conf.h**_). Replace _**youripv6address**_ with
+in Sparrow source for Zolertia's RE-MOTE (_**examples/zoul/remote/project-conf.h**_). Replace _youripv6address_ with
  your own ipv6 address.
 
 Assume the bootstrap & LWM2M servers are running in the same environment as the Sparrow border router. Use the same network prefix as the one specified when starting Sparrow border router. For example, if the Sparrow border router is started with **_fd00::/64_** network prefix, the server IPv6 address should be **_fd00::1_**.
@@ -124,7 +136,7 @@ Any sensor nodes(_**Zolertia RE-MOTE**_) running Sparrow shall connect to the bo
             objects: /0/3, /3/0, /3200/0, /3303/0, /3311/0, /3311/1, /3311/2,
     
     >
-In the example above, the Zolertia RE-MOTE is registered as first LWM2M client in the LWM2M server which start number '0'.
+In the example above, the Zolertia RE-MOTE is registered as first LWM2M client in the LWM2M server which start with number '0'.
 
 ##  Using LWM2M server to interact with the Zolertia RE-MOTE
 
