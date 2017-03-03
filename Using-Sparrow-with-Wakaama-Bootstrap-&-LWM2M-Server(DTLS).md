@@ -1,7 +1,14 @@
 This guide shows how to get sensor nodes(**Zolertia's RE-MOTE**) running Sparrow to work with Wakaama's bootstrap and LWM2M server.
 
 ## Building firmware for Zolertia RE-MOTE with LWM2M+DTLS support
-In the sparrow source root directory:
+_**tinydtls**_ module is needed to enable DTLS support, if you wish to enable secure LWM2M communications.
+
+In the Sparrow source root directory, retrieve the tinydtls source for Sparrow by :
+
+    $ git submodule init
+    $ git submodule update
+
+### Build the firmware with LWM2M+DTLS support
 
     $ cd examples/zoul/remote
     $ make MAKE_WITH_IPSO=1 MAKE_WITH_DTLS=1 IMAGE=1
@@ -9,7 +16,7 @@ In the sparrow source root directory:
 
 **NOTE**: If your Zolertia RE-MOTE is Rev-B, please add _**BOARD=remote-revb**_ in the _make_ command.
 
-Flash the image into Zolertia RE-MOTE. Note that the firmware supports LWM2M with and without DTLS.
+Flash the image into Zolertia RE-MOTE. Note that Zolertia RE-MOTE will be able to connect to LWM2M server with or without security(DTLS).
 
 ##  Setting up bootstrap & LWM2M server
 ### Getting Wakaama's source
