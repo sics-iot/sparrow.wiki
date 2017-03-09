@@ -20,7 +20,7 @@ Flash the image into Zolertia RE-MOTE. Note that Zolertia RE-MOTE will be able t
 
 ##  Setting up bootstrap & LWM2M server
 ### Getting Wakaama's source
-    $ git clone https://github.com/sics-iot/wakaama.git sparrow-wakaama
+    $ git clone https://github.com/sics-iot/sparrow-wakaama
     $ cd sparrow-wakaama
     $ git fetch origin
     $ git checkout -b sparrow-lwm2m origin/sparrow-lwm2m
