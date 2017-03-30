@@ -44,7 +44,7 @@ If the ```tlvdiscovery.py``` is run with the argument ```-v```, it will show mor
 
 ## Radio Sniffer
 
-The ```tools/sparrow/sniff.py``` script requires a [Sparrow Border Router](Sparrow Border Router and Serial Radio) to be running with a Sparrow Serial Radio and it can re-configure the serial radio to act as a radio packet sniffer. When sniffing it will produce a PCAP file with all radio packets it hears and this file can be imported in [Wireshark](https://www.wireshark.org/).
+The ```tools/sparrow/sniff.py``` script requires a [Sparrow Border Router](Sparrow-Border-Router-and-Serial-Radio) to be running with a Sparrow Serial Radio and it can re-configure the serial radio to act as a radio packet sniffer. When sniffing it will produce a PCAP file with all radio packets it hears and this file can be imported in [Wireshark](https://www.wireshark.org/).
 
      > tools/sparrow/sniff.py -t 15 -o capture.pcap
      Configuring radio for sniffing (border router will not work during capture)
