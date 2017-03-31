@@ -20,10 +20,8 @@ Flash the image into Zolertia RE-MOTE. Note that Zolertia RE-MOTE will be able t
 
 ##  Setting up bootstrap & LWM2M server
 ### Getting Wakaama's source
-    $ git clone https://github.com/sics-iot/sparrow-wakaama
+    $ git clone -b sparrow-lwm2m https://github.com/sics-iot/sparrow-wakaama.git
     $ cd sparrow-wakaama
-    $ git fetch origin
-    $ git checkout -b sparrow-lwm2m origin/sparrow-lwm2m
 ### Prepare binary folders for bootstrap & LWM2M server executables
     $ mkdir bootstrapserver-bin
     $ mkdir lwm2mserver-bin
@@ -178,13 +176,3 @@ To read button state on Zolertia-REMOTE:
     30 0
 
 If the button is pressed, the result will be _**'0'**_ otherwise _**'1'**_.
-
-
-
-
-
-
-
-
-
-
