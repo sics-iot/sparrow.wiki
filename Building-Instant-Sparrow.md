@@ -18,7 +18,7 @@ After the installation is done, update the system to latest version but **do not
 ```bash
 > sudo apt install build-essential libncurses5-dev doxygen git curl mg wireshark
 > sudo apt install lib32z1
-> sudo apt install python-serial
+> sudo apt install cmake autoconf python-serial
 > sudo apt install emacs
 > sudo usermod -a -G wireshark user
 ```
