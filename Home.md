@@ -27,3 +27,7 @@ Sparrow also adds some tools and software for setting up 6LoWPAN networks and ov
 * Sparrow Device Server - a very small management server for sparrow devices in Python.
 
 * Sparrow Demo - a small demo making use of the device server and the border router to show the features of Sparrow and Contiki (Python and Javascript).
+
+## Instant Sparrow
+
+Instant Sparrow is a VMWare image containing compilers and tools for using Sparrow. Instant Sparrow 1.0 can be downloaded from here: https://sics.app.box.com/v/instant-sparrow-1-0
