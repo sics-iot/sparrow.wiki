@@ -20,6 +20,16 @@ when you add the `-h` argument. They are also listed below:
 
 Normally you can just start it using ```make connect-high``` to get it started but if you want to handle other configurations such as running multiple NBR:s with different radios on USB or changing the IPv6 prefix, etc, you will need to start it "manually" using the command line arguments to configure it.
 
+## Using Sparrow-Border router with SubGHZ 802.15.4g
+When compiling the Sparrow Border Router for use on a sub-GHz serial radio that is built with larger packets
+you will need to do it with an extra Make argument:
+
+    >make MAKE_WITH_SUBGHZ=1 connect-full
+    >...
+
+This will automatically configure the sparrow border router for 255 bytes packets instead of the regular 127.
+This work only with nodes that have support for CC1200 and GPIO2 at the moment.
+
 ## Console Commands for Border Router and Serial Radio
 There are a number of commands that can be typed on the console of the border router that will either read out statistics / data or configure the border router or serial radio. Commands that are queries always start with '?' and commands that are configurations always starts with a '!'.
 
