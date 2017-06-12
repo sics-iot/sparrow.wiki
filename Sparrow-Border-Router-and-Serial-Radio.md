@@ -46,3 +46,11 @@ using the rescue image that can be produced using:
 Make sure the RE-MOTE is connected via USB
 
     > make upload-rescue-image TARGET=zoul-sparrow BOARD=remote
+
+## Sparrow serial radio with SubGHz
+To build the serial radio with support for sub-ghz make use of the following:
+
+    > make IMAGE=1 MAKE_WITH_868=1 TARGET=zoul-sparrow BOARD=firefly-reva
+
+This will enable larger packets and 802.15.4g format of the PHY header.
+(you can also build with MAKE_WITH_920=1 for 920 MHz support).
