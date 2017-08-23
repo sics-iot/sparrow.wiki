@@ -1,5 +1,5 @@
 # Getting Started
-This repository contain a full implementation of the Sparrow
+This repository contains a full implementation of the Sparrow
 application layer protocol and tools needed to make use of it. The
 implementation is based on Contiki OS and some of the popular
 platforms are supported from start.
