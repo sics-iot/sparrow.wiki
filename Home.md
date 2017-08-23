@@ -1,5 +1,5 @@
 # Sparrow Application Layer
-The Sparrow application layer is designed to be used on top of UDP and specifies an data and object model, management model for IoT devices, format for the data and protocols. This wiki includes brief information about
+The Sparrow application layer is designed to be used on top of UDP and specifies a data and object model, a management model for IoT devices, and formats for the data and protocols. This wiki includes brief information about
 Sparrow and it's open-source implementation for Contiki OS.
 
 Sparrow was designed and implemented by Yanzi Networks and have been open-sourced together with SICS Swedish ICT.
