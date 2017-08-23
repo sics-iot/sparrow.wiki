@@ -27,7 +27,7 @@ is 1 (0001b).
 assume these bits are set to zero.
 
 * Error & Status: The field contain error or status. Currently status can queue control
-message. Error is reported when the encapsulation protocol was not able parse
+message [?KFF]. Error is reported when the encapsulation protocol was not able parse
 correctly. The list below shows the defined errors and status. Note that a request can
 never include error. Error can only be returned as a reply to a request.
    * 0x00 - No Error
