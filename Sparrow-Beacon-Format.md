@@ -71,7 +71,7 @@ types and SICS has acquired a OUI-36 range for use with Sparrow to define new ty
 For Yanzi - that owns the OUI 0x00 0x90 0xDA using Yanzi-type 1 and a 4-byte value would be:
          
       |  L |  T |      OUI     |  T   V1   V2   V3   V4 |
-       0x10 0x02 0x00 0x90 0xDA 0x01 0x01 0x02 0x03 0x04
+       0x0A 0x02 0x00 0x90 0xDA 0x01 0x01 0x02 0x03 0x04
 
 
 Note that there is no need for an extra length within the OUI-based TLV as the T is just extended to
