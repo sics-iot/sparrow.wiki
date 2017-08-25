@@ -66,26 +66,23 @@ In the following, we will refer to these TLV entries as "SICS OUI" entries. The 
 
 The length is a whole number of bytes (at least five) with the OUI-36 stored in the first four bytes and the most significant bits of the fifth byte and the format code stored in the four least significant bits in the fifth byte. The following values of the FORMAT field are defined:
 
-* 0x1 - Short item type  
-  Short operator (8 bits)  
-  Argument (size depends on operator)
-* 0x2 - Long item type  
-  Long operator (16 bits)  
-  Argument (size depends on operator)
+* 0x1 - Short item type, consisting of a short operator (8 bits) followed by an argument (size depends on operator)
+* 0x2 - Long item type, consisting of a long operator (16 bits) followed by an argument (size depends on operator)
 
 The rest of the FORMAT field values are reserved for future use.
 
+### Short operators
 The following short operators are defined, with the corresponding arguments:
 
-* 0x00 - Service description  
-  Service type (8 bits)  
-  Service address (128 bits)  
-  Service port (16 bits)
+* 0x00 - Service description (format below)
 
 The rest of the short operators are reserved.
 
-### Service description item
+### Long operators
 
+There are currently no long format items defined.
+
+### Service description item
 
 The service description contains type, address and port encoded in 19 bytes.
 
@@ -103,3 +100,25 @@ Types:
 *  0x04 - LWM2M bootstrap server (CoAPs)
 *  0x05 - Sparrow device server (UDP / Encap)
 
+## Examples
+
+A beacon containing a single TLV entry that designates an unencrypted LWM2M server with address 0x23...47
+and port number 0x3210 looks as follows, with one line per byte:
+
+    Byte#   Value  Comment
+        0    0xFE  Indicates a Sparrow beacon payload
+        1    0x1B  Length part of TLV, indicates a 27 byte size
+        2    0x06  TLV type 6, indicating an OUI-36
+        3    0x70  First byte of SICS OUI
+        4    0xB3  ...
+        5    0xD5
+        6    0x7D
+        7    0x51  Last four bits of SICS OUI and FORMAT code 1, short item
+        8    0x00  Operator 0, service description
+        9    0x01  LWM2M server (CoAP)
+       10    0x23  First byte of IPv6 address of server
+      ...
+       25    0x47  Last byte of IPv6 address of server
+       26    0x32  First (most significant) byte of UDP port number of server
+       27    0x10  Second (least significant) byte of UDP port number of server
+       28    0x00  Termination of beacon payload
