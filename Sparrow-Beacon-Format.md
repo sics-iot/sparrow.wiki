@@ -3,10 +3,17 @@ The 802.15.4 beacons are useful for automatically discovering a network that is 
 
 ## Basic Beacon Format
 IEEE 802.15.4 specifies an optional beacon payload. This is used for meta data about the network.
-The first byte in the payload describes the payload data protocol type. In order to
+The 802.15.4 standard leaves the format of the beacon payload open, which raises the possibility that a device could misinterpret a beacon from an unrelated system as containing relevant information, or vice versa. The payload format defined for Yantzi/Sparrow devices is designed to reduce the risk of such misunderstandings.
+
+* The first byte in the payload describes the payload data protocol type. In order to
 be compatible with existing ZigBee payload formats first data byte in the payload is, 
-0xFE, for Yanzi/Sparrow defined payloads. The Data is created in a TLV / “Length, Type and Value” 
-manner and there can be multiple entries in a beacon payload. 
+0xFE, for Yanzi/Sparrow defined payloads. 
+
+* The Data is created in a TLV / “Length, Type and Value”
+manner and there can be multiple entries in a beacon payload. The sum of the length of these entries must match the length of the payload as recorded in the beacon frame for the beacon to be considered well formed.
+
+* Some TLV entries contain OUIs of 24 or 36 bits. Currently only one 24 bit OUI value and one 36 bit OUI value are used, adding further redundancy.
+
 All integers are in Network Byte Order. All strings are UTF-8 encoded.
 
       -------------------------------------------
