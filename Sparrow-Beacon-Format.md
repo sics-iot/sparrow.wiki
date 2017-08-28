@@ -74,7 +74,7 @@ The rest of the FORMAT field values are reserved for future use.
 ### Short operators
 The following short operators are defined, with the corresponding arguments:
 
-* 0x00 - Service description (format below)
+* 0x01 - Service description (format below)
 
 The rest of the short operators are reserved.
 
@@ -114,7 +114,7 @@ and port number 0x3210 looks as follows, with one line per byte:
         5    0xD5
         6    0x7D
         7    0x51  Last four bits of SICS OUI and FORMAT code 1, short item
-        8    0x00  Operator 0, service description
+        8    0x01  Operator 1, service description
         9    0x01  LWM2M server (CoAP)
        10    0x23  First byte of IPv6 address of server
       ...
