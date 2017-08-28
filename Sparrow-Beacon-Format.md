@@ -39,7 +39,7 @@ Specification of the types are as follows:
 
 
 
-## OUI-24 based format
+## OUI-24 based entry format
 The OUI-based payload is based on the OUI of the defining part. Yanzi Networks have defined a set of OUI-based
 types. The 0x02 type is used and the first three bytes of the data will then be a part of the type.
 For Yanzi - that owns the OUI 0x00 0x90 0xDA using Yanzi-type 1 and a 4-byte value would be:
@@ -51,7 +51,7 @@ For Yanzi - that owns the OUI 0x00 0x90 0xDA using Yanzi-type 1 and a 4-byte val
 Note that there is no need for an extra length within the OUI-based TLV as the T is just extended to
 include the OUI + and extra type. 
 
-## OUI-36 based format
+## OUI-36 based entry format
 
 TLV type 0x6 implies an OUI-36 based format. The value part of the TLV-entry then consists of an OUI-36 followed by additional data, the format of which depends on the particular OUI-36 used. Currently, only one such OUI-36 is used. It is owned by SICS and has the following hexadecimal value:
 
