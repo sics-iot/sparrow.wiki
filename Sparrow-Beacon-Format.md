@@ -29,7 +29,8 @@ Where the last byte is a terminating zero length entry.
 
 Specification of the types are as follows:
 
-* Length - single byte representing the number of bytes in this TLV entry. Note that it includes
+* Length - single byte representing the number of bytes in this TLV entry as an unsigned number. 
+  Note that it includes
   the length of the length byte and the type byte. E.g. minimal length is 2 on valid TLVs except
   the null TLV which has the length of 1 but encodes it as zero (special case).
 
