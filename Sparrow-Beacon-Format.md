@@ -9,10 +9,10 @@ The 802.15.4 standard leaves the format of the beacon payload open, which raises
 be compatible with existing ZigBee payload formats first data byte in the payload is, 
 0xFE, for Yanzi/Sparrow defined payloads. 
 
-* The Data is created in a TLV / “Length, Type and Value”
+* The Data is created in a LTV / “Length, Type and Value”
 manner and there can be multiple entries in a beacon payload. The sum of the length of these entries must match the length of the payload as recorded in the beacon frame for the beacon to be considered well formed.
 
-* Some TLV entries contain OUIs of 24 or 36 bits. Currently only one 24 bit OUI value and one 36 bit OUI value are used, adding further redundancy.
+* Some LTV entries contain OUIs of 24 or 36 bits. Currently only one 24 bit OUI value and one 36 bit OUI value are used, adding further redundancy.
 
 All integers are in Network Byte Order. All strings are UTF-8 encoded.
 
@@ -23,16 +23,16 @@ All integers are in Network Byte Order. All strings are UTF-8 encoded.
 
 A typical beacon payload will be like the following:
 
-      0xfe [T L V] [T L V] 0x00
+      0xfe [L T V] [L T V] 0x00
 
 Where the last byte is a terminating zero length entry.
 
 Specification of the types are as follows:
 
-* Length - single byte representing the number of bytes in this TLV entry as an unsigned number. 
+* Length - single byte representing the number of bytes in this LTV entry as an unsigned number. 
   Note that it includes
-  the length of the length byte and the type byte. E.g. minimal length is 2 on valid TLVs except
-  the null TLV which has the length of 1 but encodes it as zero (special case).
+  the length of the length byte and the type byte. E.g. minimal length is 2 on valid LTVs except
+  the null LTV which has the length of 1 but encodes it as zero (special case).
 
 * Type - a single byte type representing the type of the field - defined types are:
   * 0x01 - 6LoWPAN network type - signalling a 6lowpan network. Data is always: 0x02, 0x01
@@ -56,16 +56,16 @@ For Yanzi - that owns the OUI 0x00 0x90 0xDA using Yanzi-type 1 and a 4-byte val
        0x0A 0x02 0x00 0x90 0xDA 0x01 0x01 0x02 0x03 0x04
 
 
-Note that there is no need for an extra length within the OUI-based TLV as the T is just extended to
+Note that there is no need for an extra length within the OUI-based LTV as the T is just extended to
 include the OUI + and extra type. 
 
 ## OUI-36 based entry format
 
-TLV type 0x6 implies an OUI-36 based format. The value part of the TLV-entry then consists of an OUI-36 followed by additional data, the format of which depends on the particular OUI-36 used. Currently, only one such OUI-36 is used. It is owned by SICS and has the following hexadecimal value:
+LTV type 0x6 implies an OUI-36 based format. The value part of the LTV-entry then consists of an OUI-36 followed by additional data, the format of which depends on the particular OUI-36 used. Currently, only one such OUI-36 is used. It is owned by SICS and has the following hexadecimal value:
 
      70-B3-D5-7D-5
 
-In the following, we will refer to these TLV entries as "SICS OUI" entries. The format of (the value part of) such a TLV-entry is:
+In the following, we will refer to these LTV entries as "SICS OUI" entries. The format of (the value part of) such a LTV-entry is:
 
                   SICS OUI                FORMAT               ITEM
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -110,13 +110,13 @@ Types:
 
 ## Examples
 
-A beacon containing a single TLV entry that designates an unencrypted LWM2M server with address 0x23...47
+A beacon containing a single LTV entry that designates an unencrypted LWM2M server with address 0x23...47
 and port number 0x3210 looks as follows, with one line per byte:
 
     Byte#   Value  Comment
         0    0xFE  Indicates a Sparrow beacon payload
-        1    0x1B  Length part of TLV, indicates a 27 byte size
-        2    0x06  TLV type 6, indicating an OUI-36
+        1    0x1B  Length part of LTV, indicates a 27 byte size
+        2    0x06  LTV type 6, indicating an OUI-36
         3    0x70  First byte of SICS OUI
         4    0xB3  ...
         5    0xD5
