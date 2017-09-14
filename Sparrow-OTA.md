@@ -8,7 +8,7 @@ wiki.
 In the Sparrow repository there is also a set of tools needed for creating
 OTA images and to upload these images.
 
-# Creating and uploading and image
+# Creating and uploading an image
 To create an image for a device do the following:
 
     >make images TARGET=felicia BOARD=iot-u10
