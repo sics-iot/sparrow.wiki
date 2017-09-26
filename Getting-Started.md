@@ -44,7 +44,7 @@ To create an image for a device do the following:
 The newly built image will be uploaded to the device with that
 specific address. Note: you need to run a border router to enable the node
 to join an RPL/6LoWPAN network and reachable by the upload tool. See instructions
-here: [Border Router](Sparrow Border Router and Serial Radio).
+here: [Border Router](Sparrow-Border-Router-and-Serial-Radio).
 
 # Using Sparrow OTA with Zolertia Zoul RE-MOTE
 
