@@ -30,12 +30,12 @@ application.
 
 ## Program a Zolertia Zoul RE-Mote with rescue-image
 
-** NOTE: The Sparrow bootloader for CC2538 currently only works when
+**NOTE: The Sparrow bootloader for CC2538 currently only works when
   compiled using arm-none-eabi-gcc (Sourcery G++ Lite) 4.3.2. The
   application on the other hand can be built with any modern ARM
   compiler. To ease use, a prebuilt bootloader binary is included and
   used by default when building rescue images for CC2538 based
-  platforms.***
+  platforms.**
 
     >cd examples/zoul/remote
     >make IMAGE=1
