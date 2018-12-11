@@ -2,7 +2,7 @@ The Sparrow application layer is very close to what is used in Yanzi Networks Io
 
 * [The Encap protocol and TLV format](https://github.com/sics-iot/sparrow/wiki/Encap-and-TLV)
 * [Sparrow Object Model](https://github.com/sics-iot/sparrow/wiki/Sparrow-Object-Model)
-* [Sparrow operations]()
-* [The Sparrow implementation]()
-* [Sparrow Tools]()
-* [Creating a Sparrow instance / object]()
+* Sparrow operations
+* The Sparrow implementation
+* Sparrow Tools
+* Creating a Sparrow instance / object
