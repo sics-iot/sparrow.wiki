@@ -12,7 +12,7 @@ There are 5 mandatory variables that all object instances must support.
 | Product/Object Type | 0x000 | the object type (64 bit) - for instance zero it is a product type and for the other instances it is the object type |
 | Object Id | 0x001 | the object identifier (128 bit) - for instance zero it is the unique device identifier (128 bit) |
 | Object label | 0x002 | a string describing the object |
-| Number of sub-instances | 0x003 | for instance zero it is the number of object instances in this IoT device excluding instance zero that always exists |
+| Number of sub-instances | 0x003 | for instance zero it is the number of object instances in this IoT device excluding instance zero, which always exists |
 | Object subtype | 0x004 | the object subtype (32 bit) |
 | Event Array | 0x005 | 64 bit event information that describes if the object instance is armed, trigged, etc. For instance zero, it can be used to enable or disable events from all instances in this IoT device. |
 
