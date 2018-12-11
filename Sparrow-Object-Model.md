@@ -67,7 +67,7 @@ SICS have a ID range defined ``70-B3-D5-70-5`` and using this EUI-64 can be defi
 
 ``70-B3-D5-70-5X-<24-bit ID>``
 
-Where the 24-bit ID is defining the type of the object and the prefix ensures that it is globally unique so that there is no need for having a registry for objects. The whole 64-bit identifier is read out in the discovery to identify which object it is that all the instances implement.
+Where the 24-bit ID is defining the type of the object and the prefix ensures that it is globally unique so that there is no need for having a registry for objects. The whole 64-bit identifier is read out in the discovery to identify which object it is that any given instance implements.
 
 1. Image type - for firmware images to ensure that only correct image types are uploaded to a specific device
 2. Object type - any functional object such as temperature sensor object, lamp object, etc.
