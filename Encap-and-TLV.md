@@ -26,6 +26,13 @@ is 1 (0001b).
 * Reserved: This must be zeros in transmit and must be ignored when received. A receiver may not
 assume these bits are set to zero.
 
+* Payload Type: This is a description of the encapsulated data format. - Relevant types are:
+   * 0x01 - TLV format
+   * 0x08 - Serial Link Data
+   * 0x09 - Debug Information
+   * 0x0A - Serial data with 32-bit sequence number. The sequence number is located
+directly before payload after encryption sequence number, if present.
+
 * Error & Status: The field contain error or status. Currently status can queue control
 message [?KFF]. Error is reported when the encapsulation protocol was not able parse
 correctly. The list below shows the defined errors and status. Note that a request can
@@ -35,13 +42,6 @@ never include error. Error can only be returned as a reply to a request.
    * 0x02 - Payload Error
    * 0x03 - Fingerprint length error
    * 0x04 - Fingerprint not recognised
-
-* Payload Type: This is a description of the encapsulated data format. - Relevant types are:
-   * 0x01 - TLV format
-   * 0x08 - Serial Link Data
-   * 0x09 - Debug Information
-   * 0x0A - Serial data with 32-bit sequence number. The sequence number is located
-directly before payload after encryption sequence number, if present.
 
 * Finger Print Mode: ...
 * Init Vector Mode: ...
