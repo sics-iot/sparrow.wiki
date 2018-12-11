@@ -1,5 +1,5 @@
 # The Sparrow Object Model
-The object model allow any IoT device describe itself via a set of object instances (similar to LWM2M). Any IoT device have one to N-instances and the first instance (called instance zero) is used for discovery of the device / product type and for device management.
+The object model allow any IoT device to describe itself via a set of object instances (similar to LWM2M). Any IoT device have one to N-instances and the first instance (called instance zero) is used for discovery of the device / product type and for device management.
 
 Each object defines a number of variables. Some are common with all Sparrow objects and others are specific for each object type. Some of the common variables are for discovery and are mandatory.
 
