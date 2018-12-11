@@ -58,4 +58,4 @@ The radio sniffer can also send the radio packets directly to Wireshark in real 
 
 ## TLV Upgrade
 
-The Python script ```tools/sparrow/tlvupgrade.py``` is used for sending full firmware images to the nodes in order to upgrade the complete software of the node. See the [upgrade page](Process-of-updating-router-and-nodes) for more information how to upgrade the software on nodes.
+The Python script ```tools/sparrow/tlvupgrade.py``` is used for sending full firmware images to the nodes in order to upgrade the complete software of the node. See the [upgrade page](https://github.com/sics-iot/sparrow/wiki/Sparrow-OTA) for more information how to upgrade the software on nodes.
